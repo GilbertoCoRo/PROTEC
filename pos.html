@@ -2,20 +2,25 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('protec_theme')==='light'?'light':'dark')}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1115">
     <title>PROTEC - Sistemas POS</title>
     <link rel="stylesheet" href="style.css">
     <script src="config.js"></script>
-    <script src="brand.js" defer></script>
+    <script src="ui.js" defer></script>
+    <script src="brand.js" defer></script>
+    <script src="public-data.js" defer></script>
+    <link rel="icon" type="image/png" href="protec.png">
 </head>
 <body>
 
 <!-- NAVBAR -->
-<nav class="pnav" aria-label="Principal"><a href="index.html" class="brand" aria-label="Inicio"><span class="brand-mark" data-brand-mark><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="brand-name" data-brand-name>PROTEC</span></a><div class="links"><a href="index.html">Inicio</a><a href="cctv.html">CCTV</a><a href="pos.html" aria-current="page">POS</a><a href="web.html">Web</a><a href="mantenimiento.html">Mantenimiento</a></div><div class="end"><a href="login.html" class="ghost">Admin</a><a href="#" class="btn btn-primary btn-sm cta" onclick="openModal('modalCotizar');return false;">Cotizar</a><button type="button" class="burger" aria-label="Menú" onclick="toggleMobileMenu()"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></div></nav>
+<nav class="pnav" aria-label="Principal"><a href="index.html" class="brand" aria-label="Inicio"><span class="brand-mark" data-brand-mark><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="brand-name" data-brand-name>PROTEC</span></a><div class="links"><a href="index.html">Inicio</a><a href="cctv.html">CCTV</a><a href="pos.html" aria-current="page">POS</a><a href="web.html">Web</a><a href="mantenimiento.html">Mantenimiento</a></div><div class="end"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar tema"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a href="login.html" class="ghost">Admin</a><a href="#" class="btn btn-primary btn-sm cta" onclick="openModal('modalCotizar');return false;">Cotizar</a><button type="button" class="burger" aria-label="Menú" onclick="toggleMobileMenu()"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></div></nav>
 <ul id="mobileMenu" class="mobile-menu" style="display:none"><li><a href="index.html">Inicio</a></li><li><a href="cctv.html">CCTV</a></li><li><a href="pos.html">POS</a></li><li><a href="web.html">Web</a></li><li><a href="mantenimiento.html">Mantenimiento</a></li><li><a href="login.html">Admin</a></li><li><a href="#" onclick="toggleMobileMenu();openModal('modalCotizar');return false;">Cotizar</a></li></ul>
 
 <!-- CONTENIDO PRINCIPAL -->
-<header class="hero-x"><span class="hero-x__num" aria-hidden="true">02</span><div class="wrap"><div class="hero-x__grid"><p class="eyebrow crumb">INICIO / SISTEMAS POS</p><h1 id="pos-titulo">Sistemas POS</h1><div class="hero-x__side"><p id="pos-descripcion">Control total de tu negocio desde un solo sistema. Ventas, inventario y reportes en una interfaz intuitiva.</p><div class="hero-x__cta"><a class="btn btn-primary" href="#explorar">Explorar</a><a class="btn btn-outline" href="#" onclick="openModal('modalCotizar');return false;">Solicitar cotización</a></div></div></div><div class="switcher"><a href="cctv.html">CCTV</a><a href="pos.html" aria-current="page">POS</a><a href="web.html">Web</a><a href="mantenimiento.html">Mantenimiento</a></div></div></header>
+<header class="hero-x"><span class="hero-x__num" aria-hidden="true">02</span><div class="wrap"><div class="hero-x__grid"><p class="eyebrow crumb">INICIO / SISTEMAS POS</p><h1 id="pos-titulo">Sistemas POS</h1><div class="hero-x__side"><p id="pos-descripcion">Control total de tu negocio desde un solo sistema. Ventas, inventario y reportes en una interfaz intuitiva.</p><div class="hero-x__cta"><a class="btn btn-primary" href="#explorar">Explorar</a><a class="btn btn-outline" href="#" onclick="openModal('modalCotizar');return false;">Solicitar cotización</a></div></div></div></div></header>
 <section class="section container" id="explorar">
 
     <!-- MENÚ LATERAL DE SECCIONES -->
@@ -111,7 +116,7 @@
   <div class="modal-content">
     <span class="close-modal" onclick="closeModal('modalCotizar')" role="button" aria-label="Cerrar"></span>
     <h3>Solicitar Cotización</h3>
-    <form onsubmit="event.preventDefault(); alert('Solicitud enviada'); closeModal('modalCotizar');">
+    <form onsubmit="return protecModalCotizar(event)">
       <div class="form-group"><label>Nombre</label><input type="text" class="form-control" required></div>
       <div class="form-group"><label>Teléfono</label><input type="tel" class="form-control" required></div>
       <div class="form-group"><label>Servicio</label><select class="form-control"><option>CCTV</option><option>POS</option><option>Web</option><option>Mantenimiento</option></select></div>
@@ -220,12 +225,12 @@ async function renderizarPlanes() {
         container.innerHTML = data.map(plan => `
             <div class="plan-card ${plan.recomendado ? 'featured' : ''}">
                 ${plan.recomendado ? '<span style="position:absolute;top:-10px;right:20px;background:var(--accent);color:var(--bg-dark);padding:2px 10px;font-size:0.7rem;font-weight:bold;border-radius:20px">RECOMENDADO</span>' : ''}
-                <div class="plan-name">${plan.nombre}</div>
+                <div class="plan-name">${protecEsc(plan.nombre)}</div>
                 <div class="plan-price">$${parseFloat(plan.precio).toLocaleString()} <span>MXN</span></div>
                 <ul class="plan-features">
-                    ${(plan.caracteristicas || []).map(c => `<li>${c}</li>`).join('')}
+                    ${(plan.caracteristicas || []).map(c => `<li>${protecEsc(c)}</li>`).join('')}
                 </ul>
-                <button class="btn ${plan.recomendado ? 'btn-primary' : 'btn-outline'}" style="width:100%">COTIZAR</button>
+                <button class="btn ${plan.recomendado ? 'btn-primary' : 'btn-outline'}" style="width:100%" type="button" data-tipo="Plan" data-item="${protecEsc(plan.nombre)}" onclick="protecCotizar(this)">COTIZAR</button>
             </div>
         `).join('');
         
@@ -274,11 +279,7 @@ async function enviarDemoPOS(e) {
 // 5. CONTENIDO DINÁMICO DE PÁGINA
 // =========================================
 function cargarContenidoPagina() {
-    const contenido = JSON.parse(localStorage.getItem('protec_contenido')) || {};
-    const pos = contenido.pos || {};
-    
-    if(pos.titulo) document.getElementById('pos-titulo').textContent = pos.titulo;
-    if(pos.descripcion) document.getElementById('pos-descripcion').textContent = pos.descripcion;
+    protecCargarContenido('pos', 'pos-titulo', 'pos-descripcion');
 }
 
 // =========================================
