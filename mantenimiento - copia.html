@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('protec_theme')==='light'?'light':'dark')}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1115">
+    <title>PROTEC - Mantenimiento</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="config.js"></script>
+
+    <script src="ui.js" defer></script>
+    <script src="brand.js" defer></script>
+    <script src="public-data.js" defer></script>
+
+    <link rel="icon" type="image/png" href="protec.png">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="pnav" aria-label="Principal"><a href="index.html" class="brand" aria-label="Inicio"><span class="brand-mark" data-brand-mark><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="brand-name" data-brand-name>PROTEC</span></a><div class="links"><a href="index.html">Inicio</a><a href="cctv.html">CCTV</a><a href="pos.html">POS</a><a href="web.html">Web</a><a href="mantenimiento.html" aria-current="page">Mantenimiento</a></div><div class="end"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar tema"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a href="login.html" class="ghost">Admin</a><a href="#" class="btn btn-primary btn-sm cta" onclick="openModal('modalCotizar');return false;">Cotizar</a><button type="button" class="burger" aria-label="Menú" onclick="toggleMobileMenu()"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></div></nav>
+<ul id="mobileMenu" class="mobile-menu" style="display:none"><li><a href="index.html">Inicio</a></li><li><a href="cctv.html">CCTV</a></li><li><a href="pos.html">POS</a></li><li><a href="web.html">Web</a></li><li><a href="mantenimiento.html">Mantenimiento</a></li><li><a href="login.html">Admin</a></li><li><a href="#" onclick="toggleMobileMenu();openModal('modalCotizar');return false;">Cotizar</a></li></ul>
+
+<!-- CONTENIDO PRINCIPAL -->
+<header class="hero-x"><span class="hero-x__num" aria-hidden="true">04</span><div class="wrap"><div class="hero-x__grid"><p class="eyebrow crumb">INICIO / MANTENIMIENTO</p><h1 id="mantenimiento-titulo">Mantenimiento & Soporte</h1><div class="hero-x__side"><p id="mantenimiento-descripcion">Atención técnica especializada disponible las 24 horas. Mantenemos tus sistemas operativos y seguros.</p><div class="hero-x__cta"><a class="btn btn-primary" href="#explorar">Explorar</a><a class="btn btn-outline" href="#" onclick="openModal('modalCotizar');return false;">Solicitar cotización</a></div></div></div></div></header>
+<section class="section container" id="explorar">
+
+    <!-- MENÚ LATERAL DE SECCIONES -->
+    <div class="section-nav">
+        <button class="section-btn active" onclick="switchSection('planes')">Planes</button>
+        <button class="section-btn" onclick="switchSection('galeria')">Galería</button>
+        <button class="section-btn" onclick="switchSection('precios')">Precios</button>
+        <button class="section-btn" onclick="switchSection('contacto')">Solicitar</button>
+    </div>
+
+    <!-- SECCIÓN: PLANES DE SERVICIO -->
+    <div id="section-planes" class="section-content active">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+                <h3>Respuesta &lt; 2h</h3>
+                <p style="color:var(--text-muted);">Atención urgente en menos de 2 horas en Ixmiquilpan y Pachuca.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h3>Preventivo & Correctivo</h3>
+                <p style="color:var(--text-muted);">Mantenimiento programado para evitar fallas antes de que ocurran.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
+                <h3>Soporte Remoto</h3>
+                <p style="color:var(--text-muted);">Diagnóstico y solución de problemas de forma remota cuando es posible.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h3 class="accent" style="margin-bottom: 1rem;">SERVICIOS INCLUIDOS</h3>
+            <div class="grid-3">
+                <ul>
+                    <li>Mantenimiento de cámaras CCTV</li>
+                    <li>Actualización de firmware y software</li>
+                    <li>Calibración de sensores</li>
+                </ul>
+                <ul>
+                    <li>Mantenimiento de sistemas POS</li>
+                    <li>Limpieza y revisión de hardware</li>
+                    <li>Respaldo de bases de datos</li>
+                </ul>
+                <ul>
+                    <li>Respaldo de configuraciones</li>
+                    <li>Redes y cableado estructurado</li>
+                    <li>Capacitación básica al personal</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: GALERÍA -->
+    <div id="section-galeria" class="section-content">
+        <h2 style="margin-bottom: 2rem;">Trabajos de Mantenimiento</h2>
+        <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+
+    <!-- SECCIÓN: PRECIOS -->
+    <div id="section-precios" class="section-content">
+        <h2 style="margin-bottom: 1rem; text-align: center;">Contratos de Mantenimiento</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 3rem;">Planes flexibles según tus necesidades. Cancelación sin penalización.</p>
+        <div id="planesContainer" class="grid-3"></div>
+    </div>
+
+    <!-- SECCIÓN: CONTACTO -->
+    <div id="section-contacto" class="section-content"><div class="contact-x"><div class="contact-x__intro"><span class="eyebrow">Contacto</span><h2>Cuéntanos tu proyecto</h2><p>Respuesta en menos de 24 horas.</p><ul><li><span>Teléfono</span><b>771 123 4567</b></li><li><span>Email</span><b>contacto@protec.mx</b></li><li><span>Ubicación</span><b>Ixmiquilpan &amp; Pachuca</b></li></ul></div><form class="contact-form" onsubmit="enviarSoporteMant(event)">
+      <div class="form-row">
+          <div class="form-group"><label>Nombre *</label><input type="text" id="mant-nombre" required></div>
+          <div class="form-group"><label>Teléfono *</label><input type="tel" id="mant-telefono" required></div>
+      </div>
+      <div class="form-group">
+          <label>Servicio Requerido</label>
+          <select id="mant-servicio">
+              <option>Mantenimiento CCTV</option>
+              <option>Mantenimiento POS</option>
+              <option>Redes y cableado</option>
+              <option>Soporte de software</option>
+              <option>Urgencia técnica</option>
+              <option>Instalación nueva</option>
+          </select>
+      </div>
+      <div class="form-group">
+          <label>Presupuesto Estimado (opcional)</label>
+          <select id="mant-presupuesto">
+              <option value="">Seleccionar...</option>
+              <option>Menos de $1,000</option>
+              <option>$1,000 – $3,000</option>
+              <option>$3,000 – $10,000</option>
+              <option>Más de $10,000</option>
+          </select>
+      </div>
+      <div class="form-group">
+          <label>Descripción del Problema</label>
+          <textarea id="mant-mensaje" rows="4" placeholder="Describe el problema, equipo afectado, urgencia..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">SOLICITAR SERVICIO</button>
+  </form></div></div>
+
+  <script>
+  async function enviarSoporteMant(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      const textoOriginal = btn.innerText;
+      btn.innerText = 'Enviando...';
+      btn.disabled = true;
+      const datos = {
+          nombre: document.getElementById('mant-nombre').value,
+          telefono: document.getElementById('mant-telefono').value,
+          servicio: 'Mantenimiento',
+          tipo_instalacion: document.getElementById('mant-servicio').value,
+          presupuesto: document.getElementById('mant-presupuesto').value,
+          mensaje: document.getElementById('mant-mensaje').value
+      };
+      try {
+          await protecEnviarSolicitud(datos);
+          alert('Solicitud de soporte recibida. Te contactaremos en menos de 2 horas para atención urgente.');
+          form.reset();
+      } catch (err) {
+          console.error('Error al enviar solicitud:', err);
+          alert('No se pudo enviar la solicitud. Intenta de nuevo o llámanos por teléfono.');
+      }
+      btn.innerText = textoOriginal;
+      btn.disabled = false;
+  }
+  </script>
+
+<!-- FOOTER (Igual que antes) -->
+<footer class="pfoot"><div class="wrap"><div class="pfoot__cols"><div><a href="index.html" class="brand" aria-label="Inicio"><span class="brand-mark" data-brand-mark><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="brand-name" data-brand-name>PROTEC</span></a><p>Empresa líder en seguridad electrónica y sistemas tecnológicos en Hidalgo. Tu seguridad, nuestra misión.</p></div><div><h4>Servicios</h4><ul><li><a href="cctv.html">Seguridad CCTV</a></li><li><a href="cctv.html">Control de Acceso</a></li><li><a href="pos.html">Sistemas POS</a></li><li><a href="web.html">Desarrollo Web</a></li><li><a href="mantenimiento.html">Mantenimiento</a></li></ul></div><div><h4>Empresa</h4><ul><li><a href="index.html">Quiénes somos</a></li><li><a href="index.html">Misión &amp; Visión</a></li><li><a href="index.html#contacto">Contacto</a></li><li><a href="#">Aviso de Privacidad</a></li></ul></div><div><h4>Contacto</h4><ul><li>771 123 4567</li><li>771 987 6543</li><li>contacto@protec.mx</li><li>Ixmiquilpan &amp; Pachuca, Hidalgo</li><li>Servicio 24 horas, 365 días</li></ul></div></div><div class="pfoot__word" aria-hidden="true">PROTEC</div><div class="pfoot__bar"><span>© 2025 PROTEC — Todos los derechos reservados</span><span><i></i>Sistemas operativos</span></div></div></footer>
+
+<!-- MODAL COTIZAR -->
+<div id="modalCotizar" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal('modalCotizar')" role="button" aria-label="Cerrar"></span>
+    <h3>Solicitar Cotización</h3>
+    <form onsubmit="return protecModalCotizar(event)">
+      <div class="form-group"><label>Nombre</label><input type="text" class="form-control" required></div>
+      <div class="form-group"><label>Teléfono</label><input type="tel" class="form-control" required></div>
+      <div class="form-group"><label>Servicio</label><select class="form-control"><option>CCTV</option><option>POS</option><option>Web</option><option>Mantenimiento</option></select></div>
+      <div class="form-group"><label>Mensaje</label><textarea class="form-control" rows="3"></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">ENVIAR</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// =========================================
+// 1. NAVEGACIÓN ENTRE SECCIONES
+// =========================================
+function switchSection(id) {
+    document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.section-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('section-'+id).classList.add('active');
+    event.target.classList.add('active');
+    
+    if(id === 'galeria') renderizarGaleria();
+    if(id === 'precios') renderizarPlanes();
+}
+
+// =========================================
+// 2. GALERÍA DINÁMICA (CORREGIDO)
+// =========================================
+async function renderizarGaleria() {
+    const grid = document.getElementById('galleryGrid');
+    if(!grid) return;
+    
+    grid.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1;text-align:center;">Cargando galería...</p>';
+    
+    try {
+        const { data, error } = await window.supabaseClient
+            .from('galeria')
+            .select('*')
+            .or('servicio.ilike.%mant%,servicio.ilike.%mantenimiento%')
+            .order('created_at', { ascending: false });
+        
+        if(error) {
+            console.error('Error cargando galería de Supabase:', error);
+            grid.innerHTML = '<p style="color:red;grid-column:1/-1;text-align:center;">Error al cargar la galería.</p>';
+            return;
+        }
+        
+        if(!data || data.length === 0) {
+            grid.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1;text-align:center;">No hay trabajos de mantenimiento mostrados aún.</p>';
+            return;
+        }
+        
+        grid.innerHTML = data.map(item => `
+            <div class="gallery-item">
+                ${item.imagen_url ? `<img src="${item.imagen_url}" class="gallery-img" alt="${item.titulo}" style="cursor:pointer;" onclick="abrirZoom('${item.imagen_url}')">` : ''}
+                <div class="gallery-info">
+                    <h4>${item.titulo}</h4>
+                    <p>${item.descripcion || ''}</p>
+                </div>
+            </div>
+        `).join('');
+    } catch(err) {
+        console.error('Error fatal:', err);
+    }
+}
+
+// =========================================
+// 3. PLANES DINÁMICOS (SUPABASE) - MANTENIMIENTO
+// =========================================
+async function renderizarPlanes() {
+    const container = document.getElementById('planesContainer');
+    if(!container) return;
+    
+    container.innerHTML = '<p style="text-align:center;padding:2rem;color:var(--text-muted)">Cargando planes...</p>';
+    
+    try {
+        const client = window.supabaseClient || window.supabase.createClient(
+            'https://jqehwpfgrzbgixyscvcy.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxZWh3cGZncnpiZ2l4eXNjdmN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5NzQ2MzYsImV4cCI6MjA5MzU1MDYzNn0.u_ar9zJobhU8XSaghoLjo5x1PG6ms0rH70ldae1Xkx4'
+        );
+
+        const { data, error } = await client
+            .from('planes')
+            .select('*')
+            .eq('servicio', 'mant')
+            .eq('activo', true)
+            .order('recomendado', { ascending: false });
+        
+        if(error) {
+            console.error('Error cargando planes Mantenimiento:', error);
+            container.innerHTML = '<p style="color:red;text-align:center">Error al cargar</p>';
+            return;
+        }
+        
+        if(!data || data.length === 0) {
+            container.innerHTML = '<p style="color:var(--text-muted);text-align:center">Sin planes configurados.</p>';
+            return;
+        }
+        
+        container.innerHTML = data.map(plan => `
+            <div class="plan-card ${plan.recomendado ? 'featured' : ''}">
+                ${plan.recomendado ? '<span style="position:absolute;top:-10px;right:20px;background:var(--accent);color:var(--bg-dark);padding:2px 10px;font-size:0.7rem;font-weight:bold;border-radius:20px">RECOMENDADO</span>' : ''}
+                <div class="plan-name">${protecEsc(plan.nombre)}</div>
+                <div class="plan-price">$${parseFloat(plan.precio).toLocaleString()} <span>MXN</span></div>
+                <ul class="plan-features">
+                    ${(plan.caracteristicas || []).map(c => `<li>${protecEsc(c)}</li>`).join('')}
+                </ul>
+                <button class="btn ${plan.recomendado ? 'btn-primary' : 'btn-outline'}" style="width:100%" type="button" data-tipo="Plan" data-item="${protecEsc(plan.nombre)}" onclick="protecCotizar(this)">COTIZAR</button>
+            </div>
+        `).join('');
+        
+    } catch(err) {
+        console.error('Error fatal:', err);
+    }
+}
+
+// =========================================
+// 4. CONTACTO
+// =========================================
+function enviarSoporte(e) {
+    e.preventDefault();
+    alert('Solicitud de soporte recibida. Te contactaremos en menos de 2 horas para atención urgente.');
+    e.target.reset();
+}
+
+// =========================================
+// 5. CONTENIDO DINÁMICO (CORREGIDO)
+// =========================================
+function cargarContenidoPagina() {
+    protecCargarContenido('mant', 'mantenimiento-titulo', 'mantenimiento-descripcion');
+}
+
+// =========================================
+// 6. INICIALIZACIÓN
+// =========================================
+document.addEventListener('DOMContentLoaded', function() {
+    renderizarGaleria();
+    renderizarPlanes();
+    cargarContenidoPagina();
+});
+
+
+// Modal
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Configuración Supabase
+window.supabaseClient = window.supabase.createClient(
+    'https://jqehwpfgrzbgixyscvcy.supabase.co',
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxZWh3cGZncnpiZ2l4eXNjdmN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5NzQ2MzYsImV4cCI6MjA5MzU1MDYzNn0.u_ar9zJobhU8XSaghoLjo5x1PG6ms0rH70ldae1Xkx4'
+);
+
+async function enviarSoporteMant(e) {
+    e.preventDefault();
+    
+    const btn = e.target.querySelector('button[type="submit"]');
+    const textoOriginal = btn.innerText;
+    btn.innerText = 'Enviando...';
+    btn.disabled = true;
+
+    const datos = {
+        nombre: document.getElementById('mant-nombre').value,
+        telefono: document.getElementById('mant-telefono').value,
+        servicio: 'Mantenimiento',
+        tipo_instalacion: document.getElementById('mant-servicio').value,
+        presupuesto: document.getElementById('mant-presupuesto').value,
+        mensaje: document.getElementById('mant-mensaje').value,
+        fecha: new Date().toLocaleDateString('es-MX')
+    };
+
+    const { error } = await window.supabaseClient.from('solicitudes').insert([datos]);
+
+    btn.innerText = textoOriginal;
+    btn.disabled = false;
+
+    if(error) {
+        alert('Error al enviar: ' + error.message);
+    } else {
+        alert('Solicitud de soporte recibida. Te contactaremos en menos de 2 horas.');
+        e.target.reset();
+    }
+}
+</script>
+<!-- MODAL PARA VER IMAGEN EN GRANDE -->
+<div id="modalZoom" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:3000; justify-content:center; align-items:center; cursor:pointer;" onclick="cerrarZoom()">
+    <span style="position:absolute; top:20px; right:30px; color:#fff; font-size:2.5rem; font-weight:bold; cursor:pointer;">&times;</span>
+    <img id="imagenZoom" src="" style="max-width:90%; max-height:90vh; object-fit:contain; border-radius:8px; border:1px solid var(--accent);">
+</div>
+
+<script>
+function abrirZoom(url) {
+    const modal = document.getElementById('modalZoom');
+    const img = document.getElementById('imagenZoom');
+    if(modal && img) {
+        img.src = url;
+        modal.style.display = 'flex';
+    }
+}
+
+function cerrarZoom() {
+    const modal = document.getElementById('modalZoom');
+    if(modal) {
+        modal.style.display = 'none';
+    }
+}
+</script>
+</body>
+</html>
